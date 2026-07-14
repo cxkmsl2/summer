@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: factory-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: hu123456789
+      MYSQL_DATABASE: toy_factory
+    ports:
+      - "3307:3306"
+    volumes:
+      # Mount the initialization script so MySQL runs it automatically on first start
+      - ./init-data.sql:/docker-entrypoint-initdb.d/init-data.sql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+
+  redis-db:
+    image: redis:7-alpine
+    container_name: factory-redis
+    restart: always
+    ports:
+      - "6380:6379"
+
+  factory-backend:
+    build:
+      context: ./factory-backend
+      dockerfile: Dockerfile
+    container_name: factory-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      # Override the DB URL to point to the docker container name instead of localhost
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/toy_factory?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      # Override Redis host to point to the docker container name
+      SPRING_DATA_REDIS_HOST: redis-db
+    depends_on:
+      - mysql-db
+      - redis-db
