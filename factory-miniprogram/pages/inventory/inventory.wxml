@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Search Area -->
+  <view class="search-section glass-card">
+    <input class="input-control" placeholder-class="placeholder-style" placeholder="🔍 输入批次号/物料名称/物料编码搜索" value="{{searchKeyword}}" bindinput="onSearchInput" />
+  </view>
+
+  <!-- List Scroll -->
+  <scroll-view scroll-y class="inv-scroll">
+    <view class="no-data" wx:if="{{filteredList.length === 0 && !loading}}">
+      没有找到相关的库存记录
+    </view>
+
+    <view class="glass-card inv-card" wx:for="{{filteredList}}" wx:key="id">
+      <view class="inv-header">
+        <text class="mat-name">{{item.materialName || '未知物料'}}</text>
+        <text class="badge badge-info">{{item.materialCode}}</text>
+      </view>
+      
+      <view class="batch-row">
+        <text class="batch-lbl">批次：</text>
+        <text class="batch-val">{{item.batchNo || '无批次'}}</text>
+      </view>
+
+      <view class="inv-grid">
+        <view class="grid-col">
+          <text class="col-lbl">总库存量</text>
+          <text class="col-val">{{item.quantity}} {{item.materialUnit || 'PCS'}}</text>
+        </view>
+        <view class="grid-col">
+          <text class="col-lbl">锁定配额</text>
+          <text class="col-val warning-text">{{item.lockedQty}} {{item.materialUnit || 'PCS'}}</text>
+        </view>
+        <view class="grid-col">
+          <text class="col-lbl">可用库存</text>
+          <text class="col-val success-text">{{item.availableQty}} {{item.materialUnit || 'PCS'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-text" wx:if="{{loading}}">载入库存中...</view>
+  </scroll-view>
+</view>

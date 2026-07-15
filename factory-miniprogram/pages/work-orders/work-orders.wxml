@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Search Bar -->
+  <view class="search-section">
+    <input class="input-control search-input" placeholder-class="placeholder-style" placeholder="🔍 输入工单号查询" value="{{queryWoNo}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="searchData" />
+  </view>
+
+  <!-- Status Tabs -->
+  <view class="tabs-container">
+    <view class="tab-item {{activeTab === item.value ? 'tab-item-active' : ''}}" wx:for="{{tabs}}" wx:key="value" data-val="{{item.value}}" bindtap="onTabChange">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- Work Orders List -->
+  <scroll-view scroll-y class="list-scroll" bindscrolltolower="loadMore">
+    <view class="no-data" wx:if="{{list.length === 0 && !loading}}">
+      暂无符合条件的工单
+    </view>
+
+    <view class="glass-card wo-card" hover-class="glass-card-hover" wx:for="{{list}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="wo-header">
+        <text class="wo-no">{{item.woNo}}</text>
+        <text class="badge {{statusStyles[item.status] || 'badge-info'}}">{{item.statusText}}</text>
+      </view>
+      
+      <view class="wo-body">
+        <view class="info-row">
+          <text class="info-label">生产产品：</text>
+          <text class="info-val">{{item.materialName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">计划数量：</text>
+          <text class="info-val">{{item.completedQty}} / {{item.quantity}}</text>
+        </view>
+
+        <!-- Progress Bar -->
+        <view class="progress-container">
+          <view class="progress-bar" style="width: {{item.percent}}%; background: {{item.status === 4 ? 'var(--success)' : 'var(--primary)'}};"></view>
+        </view>
+        <view class="progress-text-row">
+          <text>生产进度</text>
+          <text>{{item.percent}}%</text>
+        </view>
+      </view>
+
+      <!-- Planner Actions -->
+      <view class="wo-actions" wx:if="{{isPlannerOrAdmin}}">
+        <button class="btn-primary action-btn" hover-class="btn-primary-hover" catchtap="openRelease" data-id="{{item.id}}" wx:if="{{item.status === 1}}">下达工单</button>
+        <button class="btn-primary action-btn close-btn" hover-class="btn-primary-hover" catchtap="handleClose" data-id="{{item.id}}" wx:if="{{item.status === 4}}">关闭工单</button>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">正在加载...</view>
+    <view class="no-more" wx:if="{{noMore && list.length > 0}}">已显示全部工单</view>
+  </scroll-view>
+
+  <!-- Release Work Order Dialog -->
+  <view class="mask" wx:if="{{showReleaseModal}}">
+    <view class="modal-content glass-card">
+      <view class="modal-title">工单计划下达</view>
+      
+      <view class="input-group" style="margin-top: 20rpx;">
+        <text class="input-label">计划开工日期</text>
+        <picker mode="date" value="{{planStartDate}}" bindchange="onStartDateChange">
+          <view class="picker-val">{{planStartDate || '选择开始日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">计划完工日期</text>
+        <picker mode="date" value="{{planEndDate}}" bindchange="onEndDateChange">
+          <view class="picker-val">{{planEndDate || '选择完工日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary modal-btn" bindtap="closeRelease">取消</button>
+        <button class="btn-primary modal-btn" bindtap="doRelease" loading="{{submitLoading}}">确定下达</button>
+      </view>
+    </view>
+  </view>
+</view>

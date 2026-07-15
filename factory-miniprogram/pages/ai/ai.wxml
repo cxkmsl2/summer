@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Message History Scroll -->
+  <scroll-view scroll-y class="chat-scroll" scroll-into-view="{{scrollToMessage}}">
+    
+    <!-- Greeting Card -->
+    <view class="greeting-card glass-card">
+      <view class="greeting-header">
+        <text class="ai-avatar">🤖</text>
+        <view class="greeting-title-box">
+          <text class="greeting-title">智联生产 AI 助理</text>
+          <text class="greeting-sub">DeepSeek 驱动智能大脑</text>
+        </view>
+      </view>
+      <text class="greeting-text">您好！我是您的智能工厂助手。您可以向我咨询关于生产进度、异常警报、工单情况或者库存分析。例如您可以点击下方的问题快速向我提问：</text>
+      
+      <!-- Quick prompts -->
+      <view class="quick-tags">
+        <view class="quick-tag" hover-class="quick-tag-hover" wx:for="{{quickPrompts}}" wx:key="index" bindtap="sendQuickPrompt" data-prompt="{{item}}">
+          💬 {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Message Bubble Loop -->
+    <view class="msg-row {{item.role === 'user' ? 'msg-row-user' : 'msg-row-ai'}}" wx:for="{{messages}}" wx:key="index" id="msg-{{index}}">
+      <!-- Avatar -->
+      <text class="avatar">{{item.role === 'user' ? '👤' : '🤖'}}</text>
+      
+      <!-- Message Bubble -->
+      <view class="msg-bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai glass-card'}}">
+        <text class="msg-text" user-select>{{item.content}}</text>
+      </view>
+    </view>
+
+    <!-- Loading typing indicator -->
+    <view class="msg-row msg-row-ai" wx:if="{{loading}}" id="msg-loading">
+      <text class="avatar">🤖</text>
+      <view class="bubble-ai glass-card typing-bubble">
+        <view class="typing-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Spacer to scroll to -->
+    <view id="scroll-bottom" style="height: 20rpx;"></view>
+  </scroll-view>
+
+  <!-- Bottom Input Bar -->
+  <view class="input-toolbar-wrapper">
+    <view class="input-toolbar glass-card">
+      <input class="input-control chat-input" placeholder-class="placeholder-style" placeholder="向 AI 助理提问..." value="{{inputPrompt}}" bindinput="onInputPrompt" confirm-type="send" bindconfirm="sendMessage" />
+      <button class="btn-primary send-btn" hover-class="btn-primary-hover" bindtap="sendMessage" disabled="{{loading || !inputPrompt.trim()}}">发送</button>
+    </view>
+  </view>
+</view>

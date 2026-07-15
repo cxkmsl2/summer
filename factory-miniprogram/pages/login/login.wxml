@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+  
+  <!-- Immersive Header -->
+  <view class="header-section" style="padding-top: {{statusBarHeight + 20}}px;">
+    <view class="logo-circle">
+      <view class="logo-inner"></view>
+    </view>
+    <view class="app-title">智联数智工厂</view>
+    <view class="app-subtitle">MINIMALIST SMART FACTORY OS</view>
+  </view>
+
+  <!-- Login Form Card -->
+  <view class="login-card glass-card">
+    <view class="card-title">系统登录</view>
+    
+    <view class="input-group">
+      <text class="input-label">账号</text>
+      <input class="input-control" placeholder-class="placeholder-style" placeholder="请输入您的登录账号" value="{{username}}" bindinput="onInputUsername" />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <input class="input-control" type="password" placeholder-class="placeholder-style" placeholder="请输入您的登录密码" value="{{password}}" bindinput="onInputPassword" />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">验证码</text>
+      <view class="captcha-wrapper">
+        <input class="input-control captcha-input" placeholder-class="placeholder-style" placeholder="输入验证码" value="{{captchaCode}}" bindinput="onInputCaptcha" />
+        <image class="captcha-img" src="{{captchaImage}}" bindtap="loadCaptcha" mode="aspectFit" />
+      </view>
+    </view>
+
+    <button class="btn-primary login-btn" hover-class="btn-primary-hover" bindtap="handleLogin" loading="{{loading}}">登 录</button>
+  </view>
+
+  <!-- Quick Account Shortcuts -->
+  <view class="quick-login-section">
+    <view class="quick-title">快捷登录测试账号</view>
+    <view class="quick-chips">
+      <view class="chip" hover-class="chip-hover" wx:for="{{testUsers}}" wx:key="username" data-user="{{item}}" bindtap="fillQuickUser">
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <!-- Settings Link -->
+  <view class="footer-links">
+    <text class="link-btn" bindtap="openSettings">配置后端服务器</text>
+  </view>
+
+  <!-- Settings Dialog Modal -->
+  <view class="mask" wx:if="{{showSettings}}">
+    <view class="modal-content glass-card">
+      <view class="modal-title">服务器 API 配置</view>
+      <view class="input-group" style="margin-top: 20rpx;">
+        <text class="input-label">接口根路径 (Base URL)</text>
+        <input class="input-control" placeholder="如 http://127.0.0.1:8080" value="{{tempBaseUrl}}" bindinput="onInputBaseUrl" />
+        <text class="tip-text">提示: 本地开发测试请输入局域网 IP (如 http://192.168.x.x:8080)，不要使用 localhost/127.0.0.1，以确保真机能够访问。</text>
+      </view>
+      <view class="modal-actions">
+        <button class="btn-secondary modal-btn" hover-class="btn-secondary-hover" bindtap="closeSettings">取消</button>
+        <button class="btn-primary modal-btn" hover-class="btn-primary-hover" bindtap="saveSettings">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

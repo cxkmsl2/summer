@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Top User Profile Section -->
+  <view class="user-header">
+    <view class="user-info">
+      <view class="avatar-box">{{avatarLetter}}</view>
+      <view class="user-details">
+        <text class="user-name">你好，{{realName}}</text>
+        <text class="user-role">{{roleName}}</text>
+      </view>
+    </view>
+    <view class="logout-btn" hover-class="logout-btn-hover" bindtap="handleLogout">
+      退出
+    </view>
+  </view>
+
+  <!-- Metric Grid -->
+  <view class="metrics-grid">
+    <view class="metric-card glass-card" wx:for="{{metrics}}" wx:key="title" style="--border-glow-color: {{item.color}}30;">
+      <view class="metric-icon" style="color: {{item.color}}; background: {{item.color}}15;">
+        <text class="icon-text">{{item.iconLetter}}</text>
+      </view>
+      <view class="metric-info">
+        <text class="metric-title">{{item.title}}</text>
+        <text class="metric-value">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Alarm banner if active Andon -->
+  <view class="alarm-banner glass-card" wx:if="{{activeAlarms.length > 0}}" bindtap="navToAndon">
+    <view class="alarm-header">
+      <view class="alarm-dot"></view>
+      <text class="alarm-title">发现 {{activeAlarms.length}} 项异常待处理</text>
+    </view>
+    <text class="alarm-desc">最近异常: {{activeAlarms[0].workCenter}} - {{activeAlarms[0].description || '紧急故障'}}</text>
+  </view>
+
+  <!-- Charts Block -->
+  <view class="charts-section">
+    <!-- Circle Yield Rate Chart -->
+    <view class="chart-card glass-card yield-card">
+      <view class="chart-header">
+        <text class="chart-title">产品合格率</text>
+        <text class="chart-sub">质检分布百分比</text>
+      </view>
+      <view class="yield-circle-box">
+        <svg class="svg-circle" viewBox="0 0 100 100">
+          <!-- Background track -->
+          <circle cx="50" cy="50" r="40" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="none" />
+          <!-- Progress highlight -->
+          <circle cx="50" cy="50" r="40" stroke="#10b981" stroke-width="8" fill="none" 
+                  stroke-dasharray="{{strokeDashArray}}" 
+                  stroke-dashoffset="{{strokeDashOffset}}" 
+                  stroke-linecap="round"
+                  transform="rotate(-90 50 50)" />
+        </svg>
+        <view class="yield-center-text">
+          <text class="yield-num">{{yieldRate}}%</text>
+          <text class="yield-label">当前良率</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Production Trend Line Chart -->
+    <view class="chart-card glass-card trend-card">
+      <view class="chart-header">
+        <text class="chart-title">近7日产量趋势</text>
+        <text class="chart-sub">日完工产量统计 (件)</text>
+      </view>
+      <view class="trend-chart-box">
+        <svg class="svg-trend" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- Grid lines -->
+          <line x1="30" y1="20" x2="280" y2="20" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+          <line x1="30" y1="60" x2="280" y2="60" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+          <line x1="30" y1="100" x2="280" y2="100" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+          
+          <!-- Area under line -->
+          <polygon points="{{chartAreaPoints}}" fill="url(#areaGrad)" />
+          
+          <!-- Polyline path -->
+          <polyline points="{{chartPoints}}" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          
+          <!-- Tooltip circles -->
+          <circle wx:for="{{chartDots}}" wx:key="index" cx="{{item.x}}" cy="{{item.y}}" r="4" fill="#3b82f6" stroke="#0a0f1d" stroke-width="2" />
+          
+          <!-- Labels x-axis -->
+          <text wx:for="{{chartDots}}" wx:key="index" x="{{item.x}}" y="125" fill="#8a99ad" font-size="9" text-anchor="middle">
+            {{item.label}}
+          </text>
+          <text wx:for="{{chartDots}}" wx:key="index" x="{{item.x}}" y="{{item.y - 10}}" fill="#ffffff" font-size="9" font-weight="600" text-anchor="middle">
+            {{item.val}}
+          </text>
+
+          <!-- Gradient definition -->
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Access Grid -->
+  <view class="menu-section glass-card">
+    <view class="section-title">快捷应用</view>
+    <view class="grid-menu">
+      <view class="grid-item" hover-class="grid-item-hover" wx:for="{{menuItems}}" wx:key="name" data-item="{{item}}" bindtap="handleMenuClick">
+        <view class="item-icon-box" style="background: {{item.color}}15; color: {{item.color}};">
+          <text class="item-icon">{{item.icon}}</text>
+        </view>
+        <text class="item-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

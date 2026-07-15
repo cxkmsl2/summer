@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Top Action Row -->
+  <view class="action-header glass-card">
+    <button class="btn-primary trigger-call-btn" hover-class="btn-primary-hover" bindtap="openTrigger">🚨 发起异常呼叫</button>
+    <button class="btn-secondary refresh-btn" hover-class="btn-secondary-hover" bindtap="loadData" loading="{{loading}}">🔄 刷新</button>
+  </view>
+
+  <!-- List Section -->
+  <scroll-view scroll-y class="andon-scroll">
+    <view class="no-alarms" wx:if="{{calls.length === 0 && !loading}}">
+      <view class="safe-shield">🛡️</view>
+      <text class="safe-title">当前车间暂无活跃异常</text>
+      <text class="safe-subtitle">一切运转顺利</text>
+    </view>
+
+    <view class="glass-card andon-card status-border-{{item.status}}" wx:for="{{calls}}" wx:key="id">
+      <view class="andon-card-header flex-between">
+        <text class="badge {{statusStyles[item.status] || 'badge-info'}}">{{item.statusText || '待处理'}}</text>
+        <text class="andon-time">{{item.createTime}}</text>
+      </view>
+      
+      <view class="andon-card-body">
+        <text class="andon-type">{{item.callType}}</text>
+        <text class="andon-desc">{{item.description || '无详细描述'}}</text>
+        
+        <view class="andon-meta">
+          <text class="meta-item">🏭 工作中心: {{item.workCenter}}</text>
+          <text class="meta-item">👤 呼叫人: {{item.callerName || '未知'}}</text>
+          <text class="meta-item" wx:if="{{item.handlerName}}">🔧 处理人: {{item.handlerName}}</text>
+        </view>
+      </view>
+
+      <!-- Maintainer/Manager Actions -->
+      <view class="andon-actions" wx:if="{{item.status < 3}}">
+        <button class="btn-primary action-btn handle-btn" hover-class="btn-primary-hover" wx:if="{{item.status === 1}}" bindtap="handleCall" data-id="{{item.id}}">接单处理</button>
+        <button class="btn-primary action-btn resolve-btn" hover-class="btn-primary-hover" wx:if="{{item.status === 2}}" bindtap="resolveCall" data-id="{{item.id}}">标记解决</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Trigger Alert Modal -->
+  <view class="mask" wx:if="{{showTriggerModal}}">
+    <view class="modal-content glass-card">
+      <view class="modal-title">发起车间异常呼叫</view>
+      
+      <view class="input-group" style="margin-top: 20rpx;">
+        <text class="input-label">工作中心 (Work Center)</text>
+        <input class="input-control" placeholder="请输入发出呼叫的工作中心，如 WC-01" placeholder-class="placeholder-style" value="{{andonForm.workCenter}}" bindinput="onInputCenter" />
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">异常类型</text>
+        <picker mode="selector" range="{{callTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="picker-val">{{callTypes[typeIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">问题具体描述</text>
+        <textarea class="input-control textarea-control" placeholder="请输入异常详细情况，便于抢修人员携带对应工具..." placeholder-class="placeholder-style" value="{{andonForm.description}}" bindinput="onInputDesc"></textarea>
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-secondary modal-btn" bindtap="closeTrigger">取消</button>
+        <button class="btn-primary modal-btn submit-alert-btn" bindtap="submitTrigger" loading="{{submitLoading}}">提交呼叫</button>
+      </view>
+    </view>
+  </view>
+</view>

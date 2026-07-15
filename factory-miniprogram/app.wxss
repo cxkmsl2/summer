@@ -1,0 +1,208 @@
+page {
+  --bg-dark: #0a0f1d;
+  --bg-panel: #12192c;
+  --bg-card: rgba(22, 30, 54, 0.85);
+  --text-main: #ffffff;
+  --text-sub: #8a99ad;
+  --text-muted: #53647c;
+  --primary: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.15);
+  --success: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.15);
+  --warning: #f59e0b;
+  --warning-glow: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.15);
+  --border: rgba(148, 163, 184, 0.12);
+  --border-glow: rgba(59, 130, 246, 0.3);
+
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+view, text, scroll-view, input, textarea, button {
+  box-sizing: border-box;
+}
+
+/* 全局渐变背景效果 */
+.bg-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+              radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.06) 0px, transparent 50%),
+              radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.04) 0px, transparent 50%);
+  z-index: -1;
+}
+
+/* 现代极简卡片 */
+.glass-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 20rpx;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.glass-card-hover {
+  transform: scale(0.985);
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12rpx;
+  border: none;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary-hover {
+  opacity: 0.9;
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  padding: 18rpx 0;
+  text-align: center;
+}
+
+.btn-secondary-hover {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+/* 标签 Badge */
+.badge {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  border-radius: 8rpx;
+}
+
+.badge-info {
+  background-color: var(--primary-glow);
+  color: var(--primary);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.badge-success {
+  background-color: var(--success-glow);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.badge-warning {
+  background-color: var(--warning-glow);
+  color: var(--warning);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.badge-danger {
+  background-color: var(--danger-glow);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* 输入框全局覆盖 */
+.input-group {
+  margin-bottom: 24rpx;
+}
+
+.input-label {
+  font-size: 26rpx;
+  color: var(--text-sub);
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.input-control {
+  background-color: rgba(10, 15, 29, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  color: var(--text-main);
+  font-size: 28rpx;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.input-control-focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-glow);
+}
+
+.placeholder-style {
+  color: var(--text-muted);
+}
+
+/* 弹框 mask */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 24rpx;
+  width: 80%;
+  max-width: 600rpx;
+  padding: 40rpx;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* 排版工具类 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}

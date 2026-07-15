@@ -1,0 +1,239 @@
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100rpx 0;
+  color: var(--text-sub);
+  font-size: 26rpx;
+}
+
+/* Detail Header Card */
+.detail-header-card {
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.wo-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.label-desc {
+  font-size: 20rpx;
+  color: var(--text-sub);
+  text-transform: uppercase;
+}
+
+.wo-no {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 4rpx;
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx 20rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-label {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  margin-bottom: 6rpx;
+}
+
+.grid-val {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.grid-sub {
+  font-size: 20rpx;
+  color: var(--text-sub);
+  margin-top: 4rpx;
+}
+
+/* Dates Card */
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.date-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.node-title {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  margin-bottom: 6rpx;
+}
+
+.node-val {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.progress-wrapper {
+  margin-top: 20rpx;
+}
+
+.progress-lbl {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  margin-bottom: 10rpx;
+}
+
+.progress-container {
+  height: 8rpx;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #8b5cf6);
+  border-radius: 4rpx;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10rpx;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 50rpx;
+  padding-bottom: 40rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 13rpx;
+  top: 30rpx;
+  bottom: -30rpx;
+  width: 2rpx;
+  background-color: var(--border);
+  z-index: 1;
+}
+
+.timeline-dot-outer {
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.5);
+}
+
+.timeline-dot-inner {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+/* Dot styles based on status */
+.step-pending {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4rpx solid var(--text-muted);
+}
+.step-pending .timeline-dot-inner {
+  background: var(--text-muted);
+}
+
+.step-running {
+  background: var(--primary-glow);
+  border: 4rpx solid var(--primary);
+  animation: pulseGlow 1.5s infinite ease-in-out;
+}
+.step-running .timeline-dot-inner {
+  background: var(--primary);
+}
+
+.step-completed {
+  background: var(--success-glow);
+  border: 4rpx solid var(--success);
+}
+.step-completed .timeline-dot-inner {
+  background: var(--success);
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0rpx rgba(59, 130, 246, 0.4); }
+  70% { box-shadow: 0 0 0 10rpx rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0rpx rgba(59, 130, 246, 0); }
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.step-status {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.text-success { color: var(--success); }
+.text-primary { color: var(--primary); }
+.text-sub { color: var(--text-sub); }
+
+.step-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  margin-top: 10rpx;
+}
+
+.step-detail-item {
+  font-size: 22rpx;
+  color: var(--text-sub);
+}
+
+.no-steps {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  padding: 40rpx 0;
+}

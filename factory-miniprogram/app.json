@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/dashboard/dashboard",
+    "pages/work-orders/work-orders",
+    "pages/work-order-detail/work-order-detail",
+    "pages/tasks/tasks",
+    "pages/andon/andon",
+    "pages/inventory/inventory",
+    "pages/qc/qc",
+    "pages/ai/ai"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0a0f1d",
+    "navigationBarTitleText": "智联工厂",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0a0f1d"
+  },
+  "tabBar": {
+    "color": "#8a99ad",
+    "selectedColor": "#3b82f6",
+    "backgroundColor": "#12192c",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "看板",
+        "iconPath": "assets/tabbar/dashboard.png",
+        "selectedIconPath": "assets/tabbar/dashboard_active.png"
+      },
+      {
+        "pagePath": "pages/work-orders/work-orders",
+        "text": "工单",
+        "iconPath": "assets/tabbar/orders.png",
+        "selectedIconPath": "assets/tabbar/orders_active.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "任务",
+        "iconPath": "assets/tabbar/tasks.png",
+        "selectedIconPath": "assets/tabbar/tasks_active.png"
+      },
+      {
+        "pagePath": "pages/andon/andon",
+        "text": "安灯",
+        "iconPath": "assets/tabbar/andon.png",
+        "selectedIconPath": "assets/tabbar/andon_active.png"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "AI助手",
+        "iconPath": "assets/tabbar/ai.png",
+        "selectedIconPath": "assets/tabbar/ai_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,101 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+  
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>正在加载详情...</text>
+  </view>
+
+  <block wx:else>
+    <!-- Basic Info Card -->
+    <view class="glass-card detail-header-card">
+      <view class="flex-between" style="border-bottom: 1rpx solid var(--border); padding-bottom: 20rpx; margin-bottom: 20rpx;">
+        <view class="wo-title">
+          <text class="label-desc">工单编号</text>
+          <text class="wo-no">{{detail.woNo}}</text>
+        </view>
+        <text class="badge {{statusStyles[detail.status] || 'badge-info'}}">{{detail.statusText}}</text>
+      </view>
+
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="grid-label">成品物料</text>
+          <text class="grid-val">{{detail.materialName}}</text>
+          <text class="grid-sub">{{detail.materialCode}}</text>
+        </view>
+
+        <view class="info-item">
+          <text class="grid-label">计划数量</text>
+          <text class="grid-val">{{detail.quantity}} {{detail.unit || 'PCS'}}</text>
+        </view>
+
+        <view class="info-item">
+          <text class="grid-label">已完成数量</text>
+          <text class="grid-val" style="color: var(--success);">{{detail.completedQty}} {{detail.unit || 'PCS'}}</text>
+        </view>
+
+        <view class="info-item" wx:if="{{detail.salesOrderNo}}">
+          <text class="grid-label">关联订单</text>
+          <text class="grid-val">{{detail.salesOrderNo}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Dates Card -->
+    <view class="glass-card dates-card">
+      <view class="card-title">时间进度</view>
+      
+      <view class="date-row">
+        <view class="date-node">
+          <text class="node-title">计划开始</text>
+          <text class="node-val">{{detail.planStartTime || '未设定'}}</text>
+        </view>
+        <view class="date-node">
+          <text class="node-title">计划结束</text>
+          <text class="node-val">{{detail.planEndTime || '未设定'}}</text>
+        </view>
+      </view>
+
+      <view class="progress-wrapper">
+        <view class="progress-lbl">整体进度 ({{percent}}%)</view>
+        <view class="progress-container">
+          <view class="progress-bar" style="width: {{percent}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Steps Timeline Card -->
+    <view class="glass-card steps-card">
+      <view class="card-title" style="margin-bottom: 30rpx;">工艺路线 (流转工序)</view>
+
+      <view class="timeline" wx:if="{{detail.steps && detail.steps.length > 0}}">
+        <view class="timeline-item" wx:for="{{detail.steps}}" wx:key="id">
+          <!-- Timeline Line -->
+          <view class="timeline-line" wx:if="{{index < detail.steps.length - 1}}"></view>
+          
+          <!-- Timeline Dot -->
+          <view class="timeline-dot-outer {{stepStyles[item.status] || 'step-pending'}}">
+            <view class="timeline-dot-inner"></view>
+          </view>
+          
+          <!-- Timeline Content -->
+          <view class="timeline-content">
+            <view class="flex-between">
+              <text class="step-title">第 {{item.stepSeq}} 步：{{item.stepName}}</text>
+              <text class="step-status {{item.status === 3 ? 'text-success' : (item.status === 2 ? 'text-primary' : 'text-sub')}}">{{item.statusText}}</text>
+            </view>
+            <view class="step-details">
+              <text class="step-detail-item">🏭 工作中心: {{item.workCenter || '默认车间'}}</text>
+              <text class="step-detail-item" wx:if="{{item.planHours}}">⏱️ 标准工时: {{item.planHours}}h</text>
+              <text class="step-detail-item" wx:if="{{item.startTime}}">⏳ 开始时间: {{item.startTime}}</text>
+              <text class="step-detail-item" wx:if="{{item.endTime}}">⌛ 结束时间: {{item.endTime}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="no-steps" wx:else>
+        暂无关联工艺路线，请联系技术部配置。
+      </view>
+    </view>
+  </block>
+</view>

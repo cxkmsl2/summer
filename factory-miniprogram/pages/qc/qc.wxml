@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Tabs Header -->
+  <view class="tabs-container">
+    <view class="tab-item {{activeTab === 0 ? 'tab-item-active' : ''}}" bindtap="switchTab" data-idx="{{0}}">检验历史</view>
+    <view class="tab-item {{activeTab === 1 ? 'tab-item-active' : ''}}" bindtap="switchTab" data-idx="{{1}}">检验登记</view>
+  </view>
+
+  <!-- Content scroll -->
+  <scroll-view scroll-y class="qc-scroll">
+    <!-- TAB 1: Inspection History -->
+    <view class="history-list" wx:if="{{activeTab === 0}}">
+      <view class="no-data" wx:if="{{inspections.length === 0 && !loading}}">
+        当前暂无检验报告
+      </view>
+
+      <view class="glass-card qc-card" wx:for="{{inspections}}" wx:key="id">
+        <view class="qc-header flex-between">
+          <view class="qc-type-box">
+            <text class="label-desc">检验类型</text>
+            <text class="qc-type">{{item.inspectionTypeText || (item.inspectionType === 1 ? 'IQC' : (item.inspectionType === 2 ? 'IPQC' : 'OQC'))}}</text>
+          </view>
+          <text class="badge {{item.result === 1 ? 'badge-success' : 'badge-danger'}}">{{item.resultText || (item.result === 1 ? '合格' : '不合格')}}</text>
+        </view>
+
+        <view class="qc-body">
+          <view class="info-row">
+            <text class="info-label">来源编号：</text>
+            <text class="info-val">工单/收货单 #{{item.sourceNo || item.sourceId}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">抽检样本：</text>
+            <text class="info-val">{{item.sampleQty}} 件</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">不合格数：</text>
+            <text class="info-val {{item.defectQty > 0 ? 'text-danger' : ''}}">{{item.defectQty}} 件</text>
+          </view>
+          
+          <view class="qc-meta flex-between">
+            <text>检验员: {{item.inspectorName || '系统检测'}}</text>
+            <text>{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="loading-text" wx:if="{{loading}}">加载检验记录中...</view>
+    </view>
+
+    <!-- TAB 2: Submit Inspection Form -->
+    <view class="qc-form-panel" wx:if="{{activeTab === 1}}">
+      <view class="glass-card">
+        <view class="form-title" style="margin-bottom: 30rpx;">登记质检报告</view>
+
+        <view class="input-group">
+          <text class="input-label">检验类别</text>
+          <picker mode="selector" range="{{typeNames}}" value="{{form.typeIndex}}" bindchange="onTypeChange">
+            <view class="picker-val">{{typeNames[form.typeIndex]}}</view>
+          </picker>
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">来源关联工单号/收货单ID</text>
+          <input class="input-control" type="number" placeholder="请输入关联编号ID，如 1" placeholder-class="placeholder-style" value="{{form.sourceId}}" bindinput="onInputVal" data-field="sourceId" />
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">抽样检验总件数 (Sample Quantity)</text>
+          <view class="number-stepper">
+            <button class="step-btn" bindtap="adjustQty" data-field="sampleQty" data-amt="{{-1}}">-</button>
+            <input class="input-control step-input" type="number" value="{{form.sampleQty}}" bindinput="onQtyInput" data-field="sampleQty" />
+            <button class="step-btn" bindtap="adjustQty" data-field="sampleQty" data-amt="{{1}}">+</button>
+          </view>
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">不合格件数 (Defect Quantity)</text>
+          <view class="number-stepper">
+            <button class="step-btn" bindtap="adjustQty" data-field="defectQty" data-amt="{{-1}}">-</button>
+            <input class="input-control step-input" type="number" value="{{form.defectQty}}" bindinput="onQtyInput" data-field="defectQty" />
+            <button class="step-btn" bindtap="adjustQty" data-field="defectQty" data-amt="{{1}}">+</button>
+          </view>
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">质检判定结论</text>
+          <picker mode="selector" range="{{resultNames}}" value="{{form.resultIndex}}" bindchange="onResultChange">
+            <view class="picker-val {{form.resultIndex === 0 ? 'success-text' : 'danger-text'}}">{{resultNames[form.resultIndex]}}</view>
+          </picker>
+        </view>
+
+        <button class="btn-primary submit-btn" hover-class="btn-primary-hover" bindtap="submitQc" loading="{{submitLoading}}" style="margin-top: 40rpx; width: 100%;">提交质检判定</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

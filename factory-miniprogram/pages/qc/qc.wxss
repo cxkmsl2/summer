@@ -1,0 +1,179 @@
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tabs Container */
+.tabs-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30rpx;
+  padding-bottom: 10rpx;
+}
+
+.tab-item {
+  font-size: 28rpx;
+  color: var(--text-sub);
+  padding: 12rpx 10rpx;
+  position: relative;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tab-item-active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tab-item-active::after {
+  content: '';
+  position: absolute;
+  bottom: -12rpx;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background-color: var(--primary);
+  box-shadow: 0 0 10rpx var(--primary);
+}
+
+.qc-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.no-data {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  padding: 80rpx 0;
+}
+
+/* History Card */
+.qc-card {
+  padding: 30rpx !important;
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.qc-type-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.label-desc {
+  font-size: 18rpx;
+  color: var(--text-sub);
+  text-transform: uppercase;
+}
+
+.qc-type {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 4rpx;
+}
+
+.qc-body {
+  margin-top: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10rpx;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: var(--text-sub);
+  width: 140rpx;
+}
+
+.info-val {
+  font-size: 26rpx;
+  color: #ffffff;
+}
+
+.text-danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.qc-meta {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.03);
+  padding-top: 14rpx;
+  margin-top: 20rpx;
+}
+
+/* Form Styles */
+.form-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Number Stepper */
+.number-stepper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  width: 320rpx;
+}
+
+.step-btn {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 12rpx;
+  background-color: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+}
+
+.step-input {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 30rpx;
+  padding: 14rpx 0;
+}
+
+.picker-val {
+  background-color: rgba(10, 15, 29, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 12rpx;
+  padding: 22rpx 24rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  text-align: left;
+}
+
+.success-text {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.danger-text {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.loading-text {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-sub);
+  padding: 20rpx 0;
+}

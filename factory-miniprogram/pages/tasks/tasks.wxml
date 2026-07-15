@@ -1,0 +1,121 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <!-- Scan & Search Section -->
+  <view class="scan-section glass-card">
+    <view class="search-bar">
+      <input class="input-control search-input" placeholder-class="placeholder-style" placeholder="输入工序/工单号查询" value="{{scanCode}}" bindinput="onScanInput" />
+      <button class="btn-primary scan-btn" hover-class="btn-primary-hover" bindtap="triggerScan">📷 扫码</button>
+    </view>
+  </view>
+
+  <!-- Selected Current Task Details -->
+  <view class="glass-card current-task-card" wx:if="{{currentStep}}">
+    <view class="card-header flex-between" style="border-bottom: 1rpx solid var(--border); padding-bottom: 20rpx; margin-bottom: 20rpx;">
+      <view class="task-title-box">
+        <text class="label-desc">当前选中任务</text>
+        <text class="task-name">{{currentStep.stepName}}</text>
+      </view>
+      <text class="badge {{currentStep.status === 2 ? 'badge-info' : 'badge-warning'}}">{{currentStep.statusText}}</text>
+    </view>
+
+    <view class="task-details">
+      <view class="detail-row">
+        <text class="detail-label">工单ID：</text>
+        <text class="detail-val">{{currentStep.workOrderId}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">工作中心：</text>
+        <text class="detail-val">{{currentStep.workCenter}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{currentStep.planHours}}">
+        <text class="detail-label">计划时间：</text>
+        <text class="detail-val">{{currentStep.planHours}} 分钟</text>
+      </view>
+    </view>
+
+    <!-- Task Execution Buttons -->
+    <view class="task-actions" wx:if="{{!showReport}}">
+      <button class="btn-primary start-btn" hover-class="btn-primary-hover" bindtap="handleStartWork" wx:if="{{currentStep.status === 1}}" loading="{{startLoading}}">▶️ 确认开工</button>
+      <button class="btn-primary report-btn" hover-class="btn-primary-hover" bindtap="openReport" wx:if="{{currentStep.status === 2}}">📋 完工报工</button>
+      <button class="btn-secondary cancel-task-btn" bindtap="clearSelectedTask">取消选择</button>
+    </view>
+  </view>
+
+  <!-- Work Report Input Form -->
+  <view class="glass-card report-form-card" wx:if="{{showReport && currentStep}}">
+    <view class="form-header">
+      <text class="form-title">完工报工登记</text>
+      <text class="form-subtitle">{{currentStep.stepName}}</text>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">良品数量 (合格)</text>
+      <view class="number-stepper">
+        <button class="step-btn" bindtap="adjustQty" data-field="goodQty" data-amt="{{-1}}">-</button>
+        <input class="input-control step-input" type="number" value="{{reportForm.goodQty}}" bindinput="onQtyInput" data-field="goodQty" />
+        <button class="step-btn" bindtap="adjustQty" data-field="goodQty" data-amt="{{1}}">+</button>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">不良品数量 (废品/返修)</text>
+      <view class="number-stepper">
+        <button class="step-btn" bindtap="adjustQty" data-field="defectQty" data-amt="{{-1}}">-</button>
+        <input class="input-control step-input" type="number" value="{{reportForm.defectQty}}" bindinput="onQtyInput" data-field="defectQty" />
+        <button class="step-btn" bindtap="adjustQty" data-field="defectQty" data-amt="{{1}}">+</button>
+      </view>
+    </view>
+
+    <!-- Defect details subform -->
+    <view class="defect-section" wx:if="{{reportForm.defectQty > 0}}">
+      <text class="input-label">不良品详细原因记录</text>
+      
+      <view class="defect-row" wx:for="{{reportForm.defects}}" wx:key="index">
+        <input class="input-control defect-code-input" placeholder="输入不良代码" value="{{item.defectCode}}" bindinput="onDefectCodeInput" data-idx="{{index}}" />
+        <input class="input-control defect-qty-input" type="number" placeholder="数量" value="{{item.quantity}}" bindinput="onDefectQtyInput" data-idx="{{index}}" />
+        <button class="btn-danger delete-defect-btn" bindtap="removeDefect" data-idx="{{index}}">×</button>
+      </view>
+      
+      <button class="btn-secondary add-defect-btn" bindtap="addDefect">+ 添加不良原因</button>
+    </view>
+
+    <view class="input-group" style="margin-top: 20rpx;">
+      <text class="input-label">备注信息</text>
+      <textarea class="input-control textarea-control" placeholder="输入报工备注..." placeholder-class="placeholder-style" value="{{reportForm.remark}}" bindinput="onRemarkInput"></textarea>
+    </view>
+
+    <view class="form-actions">
+      <button class="btn-secondary form-btn" bindtap="closeReport">取消</button>
+      <button class="btn-primary form-btn submit-report-btn" bindtap="submitWorkReport" loading="{{submitLoading}}">提交报工</button>
+    </view>
+  </view>
+
+  <!-- Operator Pending Tasks List -->
+  <view class="glass-card tasks-list-card">
+    <view class="section-header flex-between">
+      <text class="section-title">我的待办工序任务</text>
+      <text class="tasks-count">{{tasks.length}} 项</text>
+    </view>
+
+    <scroll-view scroll-y class="tasks-scroll">
+      <view class="no-tasks" wx:if="{{tasks.length === 0 && !loading}}">
+        当前暂无分配的工序任务，请休息一下。
+      </view>
+
+      <view class="task-item-row" wx:for="{{tasks}}" wx:key="id" bindtap="selectTask" data-item="{{item}}">
+        <view class="item-main">
+          <text class="item-name">{{item.stepName}}</text>
+          <view class="item-subs">
+            <text class="item-sub">工单: WO-{{item.workOrderId}}</text>
+            <text class="item-sub">🏭 {{item.workCenter}}</text>
+          </view>
+        </view>
+        <view class="item-side">
+          <text class="badge {{item.status === 2 ? 'badge-info' : 'badge-warning'}}">{{item.statusText}}</text>
+          <text class="select-arrow">选择</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
